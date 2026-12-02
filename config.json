@@ -166,7 +166,7 @@
    "fx_locked": 6.6657,
    "holdings": [
     {
-     "code": "NVDA",
+     "symbol": "NVDA",
      "name": "英伟达",
      "shares": 0.71,
      "buy": 157.035,
@@ -175,7 +175,7 @@
      "trailing": 139.07
     },
     {
-     "code": "TSM",
+     "symbol": "TSM",
      "name": "台积电",
      "shares": 0.4,
      "buy": 372.188,
@@ -184,7 +184,7 @@
      "trailing": 345.25
     },
     {
-     "code": "AVGO",
+     "symbol": "AVGO",
      "name": "博通",
      "shares": 0.35,
      "buy": 336.167,
@@ -193,7 +193,7 @@
      "trailing": 313.21
     },
     {
-     "code": "MU",
+     "symbol": "MU",
      "name": "美光",
      "shares": 0.14,
      "buy": 710.565,
@@ -202,7 +202,7 @@
      "trailing": 630.77
     },
     {
-     "code": "GOOGL",
+     "symbol": "GOOGL",
      "name": "谷歌",
      "shares": 0.6,
      "buy": 296.855,
@@ -211,7 +211,7 @@
      "trailing": 281.98
     },
     {
-     "code": "MSFT",
+     "symbol": "MSFT",
      "name": "微软",
      "shares": 0.15,
      "buy": 484.3,
@@ -220,7 +220,7 @@
      "trailing": 455.24
     },
     {
-     "code": "AMZN",
+     "symbol": "AMZN",
      "name": "亚马逊",
      "shares": 0.45,
      "buy": 259.456,
@@ -229,7 +229,7 @@
      "trailing": 246.73
     },
     {
-     "code": "PLTR",
+     "symbol": "PLTR",
      "name": "Palantir",
      "shares": 0.41,
      "buy": 175.53,
@@ -238,7 +238,7 @@
      "trailing": 168.02
     },
     {
-     "code": "LLY",
+     "symbol": "LLY",
      "name": "礼来",
      "shares": 0.04,
      "buy": 1401.93,
@@ -247,7 +247,7 @@
      "trailing": 1317.81
     },
     {
-     "code": "NVO",
+     "symbol": "NVO",
      "name": "诺和诺德",
      "shares": 0.72,
      "buy": 41.18,
@@ -256,7 +256,7 @@
      "trailing": 38.71
     },
     {
-     "code": "REGN",
+     "symbol": "REGN",
      "name": "再生元",
      "shares": 0.04,
      "buy": 979.64,
