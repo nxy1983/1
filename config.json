@@ -161,7 +161,7 @@
     "code": "QQQ",
     "name": "纳斯达克100ETF"
    },
-   "cash": 843.74,
+   "cash": 457.27,
    "currency": "USD",
    "fx_locked": 6.6657,
    "holdings": [
@@ -177,8 +177,8 @@
     {
      "code": "TSM",
      "name": "台积电",
-     "shares": 0.2,
-     "buy": 371.355,
+     "shares": 0.4,
+     "buy": 372.188,
      "stop": 304.51,
      "target": 445.63,
      "trailing": 345.25
@@ -186,8 +186,8 @@
     {
      "code": "AVGO",
      "name": "博通",
-     "shares": 0.18,
-     "buy": 332.51,
+     "shares": 0.35,
+     "buy": 336.167,
      "stop": 272.66,
      "target": 399.01,
      "trailing": 313.21
@@ -195,8 +195,8 @@
     {
      "code": "MU",
      "name": "美光",
-     "shares": 0.07,
-     "buy": 707.58,
+     "shares": 0.14,
+     "buy": 710.565,
      "stop": 580.22,
      "target": 849.1,
      "trailing": 630.77
@@ -204,8 +204,8 @@
     {
      "code": "GOOGL",
      "name": "谷歌",
-     "shares": 0.3,
-     "buy": 295.29,
+     "shares": 0.6,
+     "buy": 296.855,
      "stop": 259.86,
      "target": 354.35,
      "trailing": 281.98
@@ -222,8 +222,8 @@
     {
      "code": "AMZN",
      "name": "亚马逊",
-     "shares": 0.23,
-     "buy": 254.2,
+     "shares": 0.45,
+     "buy": 259.456,
      "stop": 223.7,
      "target": 305.04,
      "trailing": 246.73
@@ -231,8 +231,8 @@
     {
      "code": "PLTR",
      "name": "Palantir",
-     "shares": 0.21,
-     "buy": 170.74,
+     "shares": 0.41,
+     "buy": 175.53,
      "stop": 150.25,
      "target": 204.89,
      "trailing": 168.02
@@ -258,15 +258,15 @@
     {
      "code": "REGN",
      "name": "再生元",
-     "shares": 0.02,
-     "buy": 969.6,
+     "shares": 0.04,
+     "buy": 979.64,
      "stop": 892.03,
      "target": 1163.52,
      "trailing": 919.16
     }
    ],
    "name": "美股线",
-   "note": "2026-12-01 收盘复盘：组合 $1,506.98（+$6.76，+0.45%），现金 $843.74；QQQ 收 670.01（+1.80%）。第二批确认：TSM/AVGO/MU/GOOGL/AMZN/PLTR/REGN 通过、12-02 开盘执行（合计 $397.56）；NVDA/MSFT/LLY/NVO 收盘低于买入价、第二批取消。注意：第二批执行后组合热度预计约 10.4%，超过原 U9 上限 6%（口径与 90% 权重计划不兼容，修订提案待周五复盘确认）。",
+   "note": "2026-12-02 第二批已执行：TSM/AVGO/MU/GOOGL/AMZN/PLTR/REGN 按开盘价加仓（实付 $386.47），现金 $457.27；NVDA/MSFT/LLY/NVO 第二批取消（12-01 收盘低于买入价）。组合热度 10.12%，超过原 U9 上限 6%（口径与 90% 权重计划不兼容，修订提案待周五复盘确认）。组合 $1,506.98（12-01 收盘，+$6.76，+0.45%）；QQQ 收 670.01（+1.80%）。",
    "principal_cny": 10000,
    "principal_usd": 1500.22
   }
