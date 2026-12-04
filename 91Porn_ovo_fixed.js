@@ -1,4 +1,4 @@
-// 91Porn_ovo v1.0.7（URL 版，自用，不发布）
+// 91Porn_ovo v1.0.8（URL 版，自用，不发布）
 // 在 MakkaPakka 的 91Porn_ovo 1.0.2 基础上修复，保留原版全部功能：
 // 关键词搜索、7 个分类（当前最热/91原创/高清/10分钟以上/收藏最多/最近加精/本月最热）、
 // 页码、基础 URL、预览、时长、添加时间、简介、相关推荐。
@@ -14,6 +14,9 @@
 //    详情页拿相对地址取不到流）；② 按官方做法加 loadResource 流模块，起播时重新取流；
 //    ③ 取不到流时改用游客身份重试一次（Cookie 过期不再直接报无资源，旧视频仍能播）；
 //    ④ getList 参数为空时回退到已存 Cookie。
+// ⑦ v1.0.8：loadDetail 返回的 type 由 'detail' 改为 'url'——官方模型里 loadDetail 应与列表项同一套
+//    VideoItem（type 只能是 url / tmdb / douban / imdb / forward），'detail' 不是合法类型，
+//    客户端认不出可播放项、报“未载入资源”；同时换成 2026-12-04 23:55 新导出的 Cookie。
 // 注意：详情页 strencode2 解码串未能逐字核对（云端浏览器打不开源码视图、直连被 Cloudflare 拦），
 // 但 1.1.0 版已实测能正常播放，解码写法保留并加了兜底；如个别视频播不了，反馈标题或链接再调。
 
@@ -22,7 +25,7 @@ var WidgetMetadata = {
     title: '91Porn_ovo',
     author: '𝙈𝙖𝙠𝙠𝙖𝙋𝙖𝙠𝙠𝙖',
     description: '91Porn 增加关键词搜索功能',
-    version: '1.0.7',
+    version: '1.0.8',
     requiredVersion: '0.0.1',
     site: 'https://91porn.com',
     detailCacheDuration: 60,
@@ -324,7 +327,7 @@ async function loadDetail(url) {
         const videoUrl = fetched.videoUrl;
         const result = {
             id: url,
-            type: 'detail',
+            type: 'url',
             mediaType: 'movie',
             link: url,
             title: $('#videodetails h4').first().text().trim(),
