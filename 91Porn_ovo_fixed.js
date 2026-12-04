@@ -1,4 +1,4 @@
-// 91Porn_ovo v1.0.6（URL 版，自用，不发布）
+// 91Porn_ovo v1.0.7（URL 版，自用，不发布）
 // 在 MakkaPakka 的 91Porn_ovo 1.0.2 基础上修复，保留原版全部功能：
 // 关键词搜索、7 个分类（当前最热/91原创/高清/10分钟以上/收藏最多/最近加精/本月最热）、
 // 页码、基础 URL、预览、时长、添加时间、简介、相关推荐。
@@ -10,8 +10,10 @@
 //    要看 7 天内新视频、让全部分类都能播，需在参数里填登录后的 Cookie（见 Cookie 参数说明）。
 // ④ v1.0.4：Cookie 参数兼容浏览器扩展复制出来的 Netscape cookies.txt 格式，直接粘进来就行，不用手动改。
 // ⑤ v1.0.5：Cookie 已预填登录会话（勿外发；过期后重新导出再导入）。
-// ⑥ v1.0.6（URL 版）：与 v1.0.5 逻辑相同，但去掉了预填的 Cookie（供电视通过模组地址添加）；
-//    Cookie 在模块参数里填一次即可；参数为空时自动用已存的 Cookie，不会误删。
+// ⑥ v1.0.7：修播放“未有资源”——① 列表链接转成绝对地址（站内链接是相对地址 view_video.php?viewkey=…，
+//    详情页拿相对地址取不到流）；② 按官方做法加 loadResource 流模块，起播时重新取流；
+//    ③ 取不到流时改用游客身份重试一次（Cookie 过期不再直接报无资源，旧视频仍能播）；
+//    ④ getList 参数为空时回退到已存 Cookie。
 // 注意：详情页 strencode2 解码串未能逐字核对（云端浏览器打不开源码视图、直连被 Cloudflare 拦），
 // 但 1.1.0 版已实测能正常播放，解码写法保留并加了兜底；如个别视频播不了，反馈标题或链接再调。
 
@@ -20,7 +22,7 @@ var WidgetMetadata = {
     title: '91Porn_ovo',
     author: '𝙈𝙖𝙠𝙠𝙖𝙋𝙖𝙠𝙠𝙖',
     description: '91Porn 增加关键词搜索功能',
-    version: '1.0.6',
+    version: '1.0.7',
     requiredVersion: '0.0.1',
     site: 'https://91porn.com',
     detailCacheDuration: 60,
@@ -76,11 +78,31 @@ var WidgetMetadata = {
                     value: 'https://91porn.com'
                 }
             ]
+        },
+        {
+            id: 'loadResource',
+            title: '加载资源',
+            functionName: 'loadResource',
+            type: 'stream',
+            cacheDuration: 0,
+            params: []
         }
     ]
 };
 
 const DEFAULT_BASE_URL = 'https://91porn.com';
+
+// 站内链接常是相对地址（view_video.php?viewkey=… 或 /view_video.php?…），
+// 详情页与取流必须用绝对地址，这里统一转成绝对地址；本身已是绝对地址的不动。
+function toAbsoluteUrl(href, baseUrl) {
+    href = String(href || '').trim();
+    if (!href) return '';
+    if (/^https?:\/\//i.test(href)) return href;
+    if (href.indexOf('//') === 0) return 'https:' + href;
+    const base = String(baseUrl || DEFAULT_BASE_URL).replace(/\/$/, '');
+    if (href.charAt(0) === '/') return base + href;
+    return base + '/' + href;
+}
 const BROWSER_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
 function buildHeaders(cookie) {
@@ -154,12 +176,12 @@ function cleanTitle(rawText) {
     return t;
 }
 
-function parseListArticle($) {
+function parseListArticle($, baseUrl) {
     const items = [];
     $('article').each((_, article) => {
         const $article = $(article);
         const $a = $article.find('a[href*="view_video.php"]').first();
-        const link = $a.attr('href');
+        const link = toAbsoluteUrl($a.attr('href'), baseUrl);
         if (!link) return;
         const rawText = $a.text() || '';
         const title = cleanTitle(rawText);
@@ -191,11 +213,11 @@ function parseListArticle($) {
 }
 
 // 原版解析（兜底）：.videos-text-align + .video-title
-function parseListLegacy($) {
+function parseListLegacy($, baseUrl) {
     const list = Array.from($('.videos-text-align')).map((el) => {
         const $el = $(el);
         if ($el.closest('.col-lg-8').length > 0) return null; // 跳过蜜罐
-        const link = $el.find('a').attr('href');
+        const link = toAbsoluteUrl($el.find('a').attr('href'), baseUrl);
         if (!link) return null;
         const backdropPath = $el.find('.img-responsive').attr('src');
         const result = {
@@ -228,7 +250,7 @@ async function getList(params) {
     const sortBy = params.sort_by || 'mf';
     const page = params.page || 1;
     const baseUrl = (params.base_url || DEFAULT_BASE_URL).replace(/\/$/, '');
-    // 参数为空时用已存的 Cookie（电视上填过一次后就不用再填；也不会误删）
+    // 参数为空时用已存的 Cookie（导入后第一次列表可能不带参数值）
     const cookie = normalizeCookie(params.cookie || '') || await readCookie();
     await saveCookie(cookie);
 
@@ -241,10 +263,10 @@ async function getList(params) {
 
     const data = await fetchRaw(url, cookie);
     const $ = Widget.html.load(data);
-    let list = parseListArticle($);
+    let list = parseListArticle($, baseUrl);
     if (list.length === 0) {
         console.log('[91Porn] article 解析 0 条，尝试原版选择器');
-        list = parseListLegacy($);
+        list = parseListLegacy($, baseUrl);
     }
     console.log('[91Porn] 解析到', list.length, '条');
     if (list.length === 0 && keywords === '') throw new Error('未解析到视频：可能遇到验证，或站方改版（先在参数里填 Cookie 再试）');
@@ -279,22 +301,38 @@ function extractVideoUrl($, rawHtml) {
     return null;
 }
 
+// 取流（供 loadDetail 与 loadResource 共用）：先用 Cookie 取，取不到流再改用游客身份重试一次。
+// Cookie 过期时页面可能异常、无播放器，游客重试能让 7 天以上的旧视频仍可播。
+async function fetchVideoUrl(link, cookie) {
+    const rawHtml = await fetchRaw(link, cookie);
+    const $ = Widget.html.load(rawHtml);
+    let videoUrl = extractVideoUrl($, rawHtml);
+    if (!videoUrl && cookie) {
+        const guestHtml = await fetchRaw(link, '');
+        const $guest = Widget.html.load(guestHtml);
+        videoUrl = extractVideoUrl($guest, guestHtml);
+    }
+    return { videoUrl: videoUrl, html: rawHtml, $: $ };
+}
+
 async function loadDetail(url) {
     try {
+        url = toAbsoluteUrl(url, DEFAULT_BASE_URL);
         const cookie = await readCookie();
-        const rawHtml = await fetchRaw(url, cookie);
-        const $ = Widget.html.load(rawHtml);
-        const videoUrl = extractVideoUrl($, rawHtml);
-        if (!videoUrl) throw new Error('未找到视频资源（可能是 7 天内新视频，游客无法播放）');
+        const fetched = await fetchVideoUrl(url, cookie);
+        const $ = fetched.$;
+        const videoUrl = fetched.videoUrl;
         const result = {
             id: url,
             type: 'detail',
             mediaType: 'movie',
             link: url,
             title: $('#videodetails h4').first().text().trim(),
-            backdropPath: $('#player_one').attr('poster'),
-            videoUrl: videoUrl
+            backdropPath: $('#player_one').attr('poster')
         };
+        // 有流就带上（详情页可直接播）；没流也不抛错，留给起播时的 loadResource 再取一次，
+        // 否则详情页打不开、连按播放的机会都没有。
+        if (videoUrl) result.videoUrl = videoUrl;
         try {
             const duration = $('#useraction').find('.info').filter((_, el) => $(el).text().includes('时长')).find('.video-info-span').text().trim();
             if (duration) result.durationText = duration;
@@ -310,7 +348,7 @@ async function loadDetail(url) {
         try {
             result.childItems = Array.from($('.well')).map((el) => {
                 const $el = $(el);
-                const link = $el.find('a').attr('href');
+                const link = toAbsoluteUrl($el.find('a').attr('href'), DEFAULT_BASE_URL);
                 if (!link) return null;
                 return {
                     id: link,
@@ -328,4 +366,22 @@ async function loadDetail(url) {
         console.error('视频详情加载失败', error);
         throw error;
     }
+}
+
+// 起播时由客户端调用（官方推荐做法：动态取流放这里，不要只依赖 loadDetail 的 videoUrl）。
+// 每次起播都重新取一次流，Cookie 过期时自动降级为游客身份重试。
+async function loadResource(params) {
+    params = params || {};
+    const link = toAbsoluteUrl(params.link || params.id || '', DEFAULT_BASE_URL);
+    if (!link) throw new Error('没有可播放的链接');
+    const cookie = await readCookie();
+    const fetched = await fetchVideoUrl(link, cookie);
+    const videoUrl = fetched.videoUrl;
+    if (!videoUrl) throw new Error('未找到视频资源（可能是 7 天内新视频，游客无法播放；登录 Cookie 可能已过期，重新导出再填）');
+    return [{
+        name: '91Porn',
+        url: videoUrl,
+        customHeaders: buildHeaders(cookie),
+        playerType: 'app'
+    }];
 }
