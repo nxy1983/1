@@ -4,23 +4,14 @@
     "name": "沪深300ETF"
   },
   "benchmark_base": 4.054,
-  "cash": 5799.89,
+  "cash": 5988.6,
   "holdings": [
-    {
-      "buy": 3.68,
-      "code": "002042",
-      "name": "华孚时尚",
-      "shares": 50,
-      "stop": 3.39,
-      "target": 4.16,
-      "trailing": 4.09
-    },
     {
       "buy": 2.92,
       "code": "600609",
       "name": "金杯汽车",
       "shares": 50,
-      "stop": 2.69,
+      "stop": 2.74,
       "target": 4.2,
       "trailing": 3.11
     },
@@ -38,7 +29,7 @@
       "code": "603166",
       "name": "福达股份",
       "shares": 50,
-      "stop": 7.9,
+      "stop": 8.08,
       "target": 13.62,
       "trailing": 11.02
     },
@@ -166,101 +157,101 @@
       "fx_locked": 6.6657,
       "holdings": [
         {
-          "symbol": "NVDA",
+          "buy": 157.035,
           "name": "英伟达",
           "shares": 0.71,
-          "buy": 157.035,
           "stop": 128.77,
+          "symbol": "NVDA",
           "target": 188.44,
           "trailing": 139.79
         },
         {
-          "symbol": "TSM",
+          "buy": 372.188,
           "name": "台积电",
           "shares": 0.4,
-          "buy": 372.188,
           "stop": 304.51,
+          "symbol": "TSM",
           "target": 445.63,
           "trailing": 346.69
         },
         {
-          "symbol": "AVGO",
+          "buy": 336.167,
           "name": "博通",
           "shares": 0.35,
-          "buy": 336.167,
           "stop": 272.66,
+          "symbol": "AVGO",
           "target": 399.01,
           "trailing": 319.17
         },
         {
-          "symbol": "MU",
+          "buy": 710.565,
           "name": "美光",
           "shares": 0.14,
-          "buy": 710.565,
           "stop": 580.22,
+          "symbol": "MU",
           "target": 849.1,
           "trailing": 662.92
         },
         {
-          "symbol": "GOOGL",
+          "buy": 296.855,
           "name": "谷歌",
           "shares": 0.6,
-          "buy": 296.855,
           "stop": 259.86,
+          "symbol": "GOOGL",
           "target": 354.35,
           "trailing": 281.98
         },
         {
-          "symbol": "MSFT",
+          "buy": 484.3,
           "name": "微软",
           "shares": 0.15,
-          "buy": 484.3,
           "stop": 445.56,
+          "symbol": "MSFT",
           "target": 581.16,
           "trailing": 455.24
         },
         {
-          "symbol": "AMZN",
+          "buy": 259.456,
           "name": "亚马逊",
           "shares": 0.45,
-          "buy": 259.456,
           "stop": 223.7,
+          "symbol": "AMZN",
           "target": 305.04,
           "trailing": 246.73
         },
         {
-          "symbol": "PLTR",
+          "buy": 175.53,
           "name": "Palantir",
           "shares": 0.41,
-          "buy": 175.53,
           "stop": 150.25,
+          "symbol": "PLTR",
           "target": 204.89,
           "trailing": 171.01
         },
         {
-          "symbol": "LLY",
+          "buy": 1401.93,
           "name": "礼来",
           "shares": 0.04,
-          "buy": 1401.93,
           "stop": 1289.78,
+          "symbol": "LLY",
           "target": 1682.32,
           "trailing": 1325.92
         },
         {
-          "symbol": "NVO",
+          "buy": 41.18,
           "name": "诺和诺德",
           "shares": 0.72,
-          "buy": 41.18,
           "stop": 37.89,
+          "symbol": "NVO",
           "target": 49.42,
           "trailing": 39.09
         },
         {
-          "symbol": "REGN",
+          "buy": 979.64,
           "name": "再生元",
           "shares": 0.04,
-          "buy": 979.64,
           "stop": 892.03,
+          "symbol": "REGN",
           "target": 1163.52,
           "trailing": 941.29
         }
