@@ -43,58 +43,13 @@
   "lines": {
     "crypto": {
       "benchmark": null,
-      "cash": 934.93,
+      "cash": 1416.65,
       "currency": "USDT",
       "fx_locked": 6.65,
-      "holdings": [
-        {
-          "amount": 0.0021,
-          "buy": 59592.0,
-          "name": "Bitcoin",
-          "stop": 52440.96,
-          "symbol": "BTC",
-          "target": 71510.4,
-          "trailing": 55783.28
-        },
-        {
-          "amount": 0.0753,
-          "buy": 1661.3,
-          "name": "Ethereum",
-          "stop": 1461.94,
-          "symbol": "ETH",
-          "target": 1993.56,
-          "trailing": 1565.17
-        },
-        {
-          "amount": 0.2262,
-          "buy": 553.35,
-          "name": "BNB",
-          "stop": 486.95,
-          "symbol": "BNB",
-          "target": 664.02,
-          "trailing": 517.48
-        },
-        {
-          "amount": 133.17,
-          "buy": 0.940035,
-          "name": "XRP",
-          "stop": 0.827231,
-          "symbol": "XRP",
-          "target": 1.128042,
-          "trailing": 0.8787
-        },
-        {
-          "amount": 0.8745,
-          "buy": 71.57,
-          "name": "Solana",
-          "stop": 62.98,
-          "symbol": "SOL",
-          "target": 85.88,
-          "trailing": 63.34
-        }
-      ],
+      "holdings": [],
       "name": "币线",
-      "principal": 1503.76
+      "principal": 1503.76,
+      "note": "2026-12-05 快照：组合 1,416.65 USDT（当日 −28.30，−1.96%；累计 −87.11，−5.79%），最大回撤 −6.47%；BTC 24h −12.57% 触发 C16 熔断，剩余四只半仓全部按分档止损清仓，组合已空仓；12-06 停手复盘一天，C21 顺延至 12-07"
     },
     "funds": {
       "benchmark": {
