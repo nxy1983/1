@@ -4,13 +4,13 @@
     "name": "沪深300ETF"
   },
   "benchmark_base": 4.054,
-  "cash": 5988.6,
+  "cash": 6539.96,
   "holdings": [
     {
       "buy": 2.92,
       "code": "600609",
       "name": "金杯汽车",
-      "shares": 50,
+      "shares": 25,
       "stop": 2.74,
       "target": 4.2,
       "trailing": 3.11
@@ -19,7 +19,7 @@
       "buy": 8.22,
       "code": "000837",
       "name": "秦川机床",
-      "shares": 50,
+      "shares": 25,
       "stop": 7.56,
       "target": 11.22,
       "trailing": 9.65
@@ -28,7 +28,7 @@
       "buy": 8.78,
       "code": "603166",
       "name": "福达股份",
-      "shares": 50,
+      "shares": 25,
       "stop": 8.08,
       "target": 13.62,
       "trailing": 11.02
