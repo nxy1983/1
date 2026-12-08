@@ -49,9 +49,9 @@
       "holdings": [
         {
           "buy": 48189.141,
-          "code": "BTC",
+          "symbol": "BTC",
           "name": "Bitcoin",
-          "shares": 0.0011,
+          "amount": 0.0011,
           "stop": 36105.75,
           "target": 57769.2,
           "trailing": 44289.72
