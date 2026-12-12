@@ -1,244 +1,217 @@
 {
-  "benchmark": {
+ "benchmark": {
+  "code": "510300",
+  "name": "沪深300ETF"
+ },
+ "benchmark_base": 4.054,
+ "cash": 7080.84,
+ "holdings": [
+  {
+   "buy": 4.145,
+   "code": "510300",
+   "name": "沪深300ETF",
+   "shares": 700
+  }
+ ],
+ "lines": {
+  "crypto": {
+   "benchmark": null,
+   "cash": 1307.52,
+   "currency": "USDT",
+   "fx_locked": 6.65,
+   "holdings": [
+    {
+     "buy": 47402.094,
+     "symbol": "BTC",
+     "name": "Bitcoin",
+     "amount": 0.0023,
+     "stop": 36105.75,
+     "target": 55960.8,
+     "trailing": 44612.64
+    }
+   ],
+   "name": "币线",
+   "principal": 1503.76,
+   "note": "2026-12-11 快照：组合 1,414.78 USDT（当日 −2.15，−0.15%；累计 −88.98，−5.92%），最大回撤 6.59%；C21 第二批买入 BTC 0.0012，持仓 0.0023（两批加权买入价 47,402.094，止损/目标/移动止盈取先触发的一批）；周五换档：5 只 V 全线升档，止损 BTC/ETH/BNB/SOL −25%、XRP −18%；C21 规则改为按 C12 公式分批买入"
+  },
+  "funds": {
+   "benchmark": {
+    "base": 4.162,
     "code": "510300",
     "name": "沪深300ETF"
+   },
+   "cash": 5880.12,
+   "currency": "CNY",
+   "holdings": [
+    {
+     "buy": 4.165,
+     "code": "510300",
+     "name": "沪深300ETF",
+     "shares": 800,
+     "stop": 3.979,
+     "target": null,
+     "trailing": 4.058
+    },
+    {
+     "buy": 6.57,
+     "code": "510500",
+     "name": "中证500ETF",
+     "shares": 100,
+     "stop": 6.154,
+     "target": null,
+     "trailing": 6.247
+    }
+   ],
+   "name": "基金线",
+   "note": "12-11 收盘：累计 −2.13%，跑赢基准 0.15pp；510300 收 4.067 距移动止盈线 4.058 仅高 0.22%，再度贴线；F5 亏损日定义已随规则 30 修正为当日口径，今日为亏损日，下周一不开新仓；再平衡买入（510300 约 160 份）待首个非冻结日开盘执行，510500 暂不回补",
+   "principal": 10000
   },
-  "benchmark_base": 4.054,
-  "cash": 7080.84,
-  "holdings": [
+  "us": {
+   "benchmark": {
+    "base": 670.01,
+    "code": "QQQ",
+    "name": "纳斯达克100ETF"
+   },
+   "cash": 698.77,
+   "currency": "USD",
+   "fx_locked": 6.6657,
+   "holdings": [
     {
-      "buy": 4.145,
-      "code": "510300",
-      "name": "沪深300ETF",
-      "shares": 700
-    }
-  ],
-  "lines": {
-    "crypto": {
-      "benchmark": null,
-      "cash": 1307.52,
-      "currency": "USDT",
-      "fx_locked": 6.65,
-      "holdings": [
-        {
-          "buy": 47402.094,
-          "symbol": "BTC",
-          "name": "Bitcoin",
-          "amount": 0.0023,
-          "stop": 36105.75,
-          "target": 55960.8,
-          "trailing": 44612.64
-        }
-      ],
-      "name": "币线",
-      "principal": 1503.76,
-      "note": "2026-12-11 快照：组合 1,414.78 USDT（当日 −2.15，−0.15%；累计 −88.98，−5.92%），最大回撤 6.59%；C21 第二批买入 BTC 0.0012，持仓 0.0023（两批加权买入价 47,402.094，止损/目标/移动止盈取先触发的一批）；周五换档：5 只 V 全线升档，止损 BTC/ETH/BNB/SOL −25%、XRP −18%；C21 规则改为按 C12 公式分批买入"
+     "buy": 336.167,
+     "name": "博通",
+     "shares": 0.18,
+     "stop": 295.83,
+     "symbol": "AVGO",
+     "target": 399.01,
+     "trailing": 328.56
     },
-    "funds": {
-      "benchmark": {
-        "base": 4.162,
-        "code": "510300",
-        "name": "沪深300ETF"
-      },
-      "cash": 5880.12,
-      "currency": "CNY",
-      "holdings": [
-        {
-          "buy": 4.165,
-          "code": "510300",
-          "name": "沪深300ETF",
-          "shares": 800,
-          "stop": 3.979,
-          "target": null,
-          "trailing": 4.058
-        },
-        {
-          "buy": 6.57,
-          "code": "510500",
-          "name": "中证500ETF",
-          "shares": 100,
-          "stop": 6.154,
-          "target": null,
-          "trailing": 6.247
-        }
-      ],
-      "name": "基金线",
-      "note": "12-11 收盘：累计 −2.13%，跑赢基准 0.15pp；510300 收 4.067 距移动止盈线 4.058 仅高 0.22%，再度贴线；F5 亏损日定义已随规则 30 修正为当日口径，今日为亏损日，下周一不开新仓；再平衡买入（510300 约 160 份）待首个非冻结日开盘执行，510500 暂不回补",
-      "principal": 10000
+    {
+     "buy": 710.565,
+     "name": "美光",
+     "shares": 0.14,
+     "stop": 580.22,
+     "symbol": "MU",
+     "target": 849.1,
+     "trailing": 655.46
     },
-    "us": {
-      "benchmark": {
-        "base": 670.01,
-        "code": "QQQ",
-        "name": "纳斯达克100ETF"
-      },
-      "cash": 474.4,
-      "currency": "USD",
-      "fx_locked": 6.6657,
-      "holdings": [
-        {
-          "buy": 157.035,
-          "name": "英伟达",
-          "shares": 0.36,
-          "stop": 128.77,
-          "symbol": "NVDA",
-          "target": 188.44,
-          "trailing": 137.74
-        },
-        {
-          "buy": 372.188,
-          "name": "台积电",
-          "shares": 0.2,
-          "stop": 304.51,
-          "symbol": "TSM",
-          "target": 445.63,
-          "trailing": 346.0
-        },
-        {
-          "buy": 336.167,
-          "name": "博通",
-          "shares": 0.18,
-          "stop": 272.66,
-          "symbol": "AVGO",
-          "target": 399.01,
-          "trailing": 320.59
-        },
-        {
-          "buy": 710.565,
-          "name": "美光",
-          "shares": 0.14,
-          "stop": 580.22,
-          "symbol": "MU",
-          "target": 849.1,
-          "trailing": 647.65
-        },
-        {
-          "buy": 296.855,
-          "name": "谷歌",
-          "shares": 0.6,
-          "stop": 259.86,
-          "symbol": "GOOGL",
-          "target": 354.35,
-          "trailing": 281.98
-        },
-        {
-          "buy": 484.3,
-          "name": "微软",
-          "shares": 0.08,
-          "stop": 445.56,
-          "symbol": "MSFT",
-          "target": 581.16,
-          "trailing": 455.24
-        },
-        {
-          "buy": 259.456,
-          "name": "亚马逊",
-          "shares": 0.45,
-          "stop": 223.7,
-          "symbol": "AMZN",
-          "target": 305.04,
-          "trailing": 246.73
-        },
-        {
-          "buy": 175.53,
-          "name": "Palantir",
-          "shares": 0.41,
-          "stop": 150.25,
-          "symbol": "PLTR",
-          "target": 204.89,
-          "trailing": 174.88
-        },
-        {
-          "buy": 1401.93,
-          "name": "礼来",
-          "shares": 0.04,
-          "stop": 1289.78,
-          "symbol": "LLY",
-          "target": 1682.32,
-          "trailing": 1342.83
-        },
-        {
-          "buy": 41.18,
-          "name": "诺和诺德",
-          "shares": 0.72,
-          "stop": 37.89,
-          "symbol": "NVO",
-          "target": 49.42,
-          "trailing": 39.09
-        },
-        {
-          "buy": 979.64,
-          "name": "再生元",
-          "shares": 0.04,
-          "stop": 892.03,
-          "symbol": "REGN",
-          "target": 1163.52,
-          "trailing": 996.85
-        },
-        {
-          "buy": 646.68,
-          "name": "纳指100ETF",
-          "shares": 0.28,
-          "stop": null,
-          "symbol": "QQQ",
-          "target": null,
-          "trailing": null
-        }
-      ],
-      "name": "美股线",
-      "note": "2026-12-10 收盘：组合 $1,429.59（当日 −$31.94，−2.19%；累计 −$70.63，−4.71%），QQQ 收 632.60（当日 −3.23%，自 12-01 起 −5.58%），组合当日跑赢基准 1.04pp、累计跑赢 0.88pp；最大回撤 −5.14%。12-11 开盘待执行 4 笔触发卖出：NVDA 清仓剩余 0.36 股（破止损 128.77）、TSM 清仓剩余 0.20 股（破清仓线 327.08）、GOOGL 卖一半 0.30 股（破移动止盈线 281.98）、MSFT 清仓剩余 0.08 股（破止损 445.56）。换档预警：AVGO V 3.41%/MSFT V 2.13%/AMZN V 1.99%/PLTR V 3.59%，周五复核。",
-      "principal_cny": 10000,
-      "principal_usd": 1500.22
+    {
+     "buy": 296.855,
+     "name": "谷歌",
+     "shares": 0.3,
+     "stop": 259.86,
+     "symbol": "GOOGL",
+     "target": 354.35,
+     "trailing": 266.98
+    },
+    {
+     "buy": 259.456,
+     "name": "亚马逊",
+     "shares": 0.45,
+     "stop": 238.7,
+     "symbol": "AMZN",
+     "target": 305.04,
+     "trailing": 246.73
+    },
+    {
+     "buy": 175.53,
+     "name": "Palantir",
+     "shares": 0.41,
+     "stop": 150.25,
+     "symbol": "PLTR",
+     "target": 204.89,
+     "trailing": 176.5
+    },
+    {
+     "buy": 1401.93,
+     "name": "礼来",
+     "shares": 0.04,
+     "stop": 1289.78,
+     "symbol": "LLY",
+     "target": 1682.32,
+     "trailing": 1342.83
+    },
+    {
+     "buy": 41.18,
+     "name": "诺和诺德",
+     "shares": 0.72,
+     "stop": 37.89,
+     "symbol": "NVO",
+     "target": 49.42,
+     "trailing": 39.09
+    },
+    {
+     "buy": 979.64,
+     "name": "再生元",
+     "shares": 0.04,
+     "stop": 892.03,
+     "symbol": "REGN",
+     "target": 1163.52,
+     "trailing": 996.85
+    },
+    {
+     "buy": 646.68,
+     "name": "纳指100ETF",
+     "shares": 0.28,
+     "stop": null,
+     "symbol": "QQQ",
+     "target": null,
+     "trailing": null
     }
+   ],
+   "name": "美股线",
+   "note": "2026-12-11 收盘：组合 $1,441.10（当日 +$11.51，+0.80%；累计 −$59.12，−3.94%），QQQ 收 640.57（当日 +1.26%，自 12-01 起 −4.39%），累计跑赢基准 0.45pp；最大回撤 −5.14%（12-10），当前 −4.37%。12-11 开盘执行 4 笔触发卖出（NVDA/TSM/MSFT 清仓、GOOGL 卖一半），现金 $698.77（48.5%）。周五换档：AVGO 止损 295.83、AMZN 止损 238.70。12-14 无待执行订单；U13 时间止损 12-14 收盘首次检查，U14 现金再投入 12-15 决策。",
+   "principal_cny": 10000,
+   "principal_usd": 1500.22
+  }
+ },
+ "watch": [
+  {
+   "code": "600467",
+   "name": "好当家"
   },
-  "watch": [
-    {
-      "code": "600467",
-      "name": "好当家"
-    },
-    {
-      "code": "002685",
-      "name": "华东重机"
-    },
-    {
-      "code": "002520",
-      "name": "日发精机"
-    },
-    {
-      "code": "002148",
-      "name": "北纬科技"
-    },
-    {
-      "code": "300182",
-      "name": "捷成股份"
-    },
-    {
-      "code": "002292",
-      "name": "奥飞娱乐"
-    },
-    {
-      "code": "603686",
-      "name": "福龙马"
-    },
-    {
-      "code": "000819",
-      "name": "岳阳兴长"
-    },
-    {
-      "code": "603118",
-      "name": "共进股份"
-    },
-    {
-      "code": "512480",
-      "name": "半导体ETF"
-    },
-    {
-      "code": "301282",
-      "name": "金禄电子"
-    },
-    {
-      "code": "002815",
-      "name": "崇达技术"
-    }
-  ]
+  {
+   "code": "002685",
+   "name": "华东重机"
+  },
+  {
+   "code": "002520",
+   "name": "日发精机"
+  },
+  {
+   "code": "002148",
+   "name": "北纬科技"
+  },
+  {
+   "code": "300182",
+   "name": "捷成股份"
+  },
+  {
+   "code": "002292",
+   "name": "奥飞娱乐"
+  },
+  {
+   "code": "603686",
+   "name": "福龙马"
+  },
+  {
+   "code": "000819",
+   "name": "岳阳兴长"
+  },
+  {
+   "code": "603118",
+   "name": "共进股份"
+  },
+  {
+   "code": "512480",
+   "name": "半导体ETF"
+  },
+  {
+   "code": "301282",
+   "name": "金禄电子"
+  },
+  {
+   "code": "002815",
+   "name": "崇达技术"
+  }
+ ]
 }
