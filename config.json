@@ -4,13 +4,13 @@
   "name": "沪深300ETF"
  },
  "benchmark_base": 4.054,
- "cash": 7080.84,
+ "cash": 4643.17,
  "holdings": [
   {
-   "buy": 4.145,
+   "buy": 4.1015,
    "code": "510300",
    "name": "沪深300ETF",
-   "shares": 700
+   "shares": 1300
   }
  ],
  "lines": {
